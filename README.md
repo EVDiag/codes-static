@@ -29,16 +29,15 @@ npx serve .
 
 ## Deploy
 
-Changes pushed to `main` deploy automatically via GitHub Pages.
+Changes merged to `main` deploy automatically via GitHub Pages. Since 2026-12-18 changes arrive as pull requests from
+`claude/...` branches; after merging one, bring the PC copy up to date:
 
 ```powershell
-cd C:\Users\rfmot\codes-static
-git add .
-git commit -m "Update privacy policy"
-git push
+cd C:\Users\rfmot\promo-codes-static
+git pull
 ```
 
-Site updates within ~1 minute of push.
+Site updates within ~1 minute of the merge. The local folder is `promo-codes-static` (not `codes-static`).
 
 ## Universal Links / App Links setup (deferred)
 

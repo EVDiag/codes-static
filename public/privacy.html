@@ -75,16 +75,19 @@
   <h3>3b. Purchases</h3>
   <p>Paid upgrades are bought through the Apple App Store or Google Play. We use <a href="https://www.revenuecat.com/">RevenueCat</a> to check purchases. RevenueCat receives an anonymous app user identifier and the purchase receipt; Apple or Google handle payment and never share your card details with us. When an Owner's team is created, the app sends that anonymous RevenueCat identifier to our relay so it can confirm which team size the purchase allows. See <a href="https://www.revenuecat.com/privacy/">RevenueCat's privacy policy</a>.</p>
 
-  <h3>3c. Crash reports (off by default)</h3>
+  <h3>3c. Notifications (Android)</h3>
+  <p>If you allow notifications, the app stores a push address for your phone on our relay server, together with the app's language, for as long as you are in a team and the switch in Settings is on. When something arrives for you while the app is closed, our server sends a short fixed text to this address through Google's Firebase Cloud Messaging. The text contains no codes, no names and nothing about your team. Google learns that this phone gets a notification from the app, and when. You can switch this off in Settings → Team; the address is then deleted. It is also deleted when you leave the team, are removed from it or delete your account. The iPhone version does not use this.</p>
+
+  <h3>3d. Crash reports (off by default)</h3>
   <p>Crash reporting is off until you turn it on in Settings. When it is on and something goes wrong, the app sends a short report to our relay: the error message and technical stack trace, app version, platform, which screen was open, a random install identifier and the time. Before sending, the app strips code-like strings and email addresses from the text. The relay does not store reports; it forwards them to a private developer notification channel (a Discord or Slack webhook) so we can fix the problem. Turn the setting off and no further reports are sent.</p>
 
-  <h3>3d. Things you share yourself</h3>
+  <h3>3e. Things you share yourself</h3>
   <p>If you send a voucher to a customer through WhatsApp, email or the share sheet, or export a file, the content goes to the app or person you choose. That transfer is between you and that service; we are not part of it.</p>
 
-  <h3 id="form">3e. Messages you send us</h3>
+  <h3 id="form">3f. Messages you send us</h3>
   <p>If you use the form on our <a href="/support#contact">support page</a>, your email address, the topic, your message and, if you fill them in, your name and phone details are sent through our website, which runs on Cloudflare, to <a href="https://resend.com/">Resend</a>, which delivers them as an email to support@evdiag.net. The website does not store them. Your IP address is used for a moment to limit how many messages one address can send. We keep the email only as long as needed to answer you and use your address only to reply.</p>
 
-  <h3>3f. This website</h3>
+  <h3>3g. This website</h3>
   <p>The website sets no cookies and has no analytics, advertising or content from other companies; the fonts and pictures come from the site itself. It is hosted by Cloudflare, which sees your IP address and browser type when it delivers a page and keeps technical logs for a short time for operations and security.</p>
 
   <h2>4. What the app never collects</h2>
@@ -103,13 +106,13 @@
     <li><strong>Photos</strong> (iOS) — only when you choose an existing picture as a voucher background.</li>
     <li><strong>Bluetooth</strong> — to find and connect to an optional thermal receipt printer.</li>
     <li><strong>Location</strong> (Android) — Android treats searching for nearby Bluetooth devices as location-sensitive and requires this permission for printer discovery. The app uses it only to list printers and never accesses your position.</li>
-    <li><strong>Notifications</strong> — local reminders (for example daily status reports) and alerts about team activity. They are created on your phone.</li>
+    <li><strong>Notifications</strong> — reminders (for example daily status reports) and alerts about team activity, created on your phone. On Android, a team message that arrives while the app is closed is announced through Google (see 3c).</li>
     <li><strong>Internet</strong> — for team sync, the Recovery Code backup, purchases and, if enabled, crash reports.</li>
   </ul>
 
   <h2>6. Data retention &amp; deletion</h2>
   <p>Your business data lives on your device. To remove it, use Settings → Danger zone → Clear all data, or uninstall the app.</p>
-  <p>To remove your data from our server, use Settings → Danger zone → "Delete my account". This erases your member record, any messages queued for you and your encrypted recovery backups, then clears the phone. If you are the team Owner, the whole team is removed from the server: every member record, queued message, backup and redemption log. You can also ask us by email at <a href="mailto:support@evdiag.net">support@evdiag.net</a> — useful if you no longer have the phone. See also <a href="/support#delete-sync-data">How do I delete my online sync data?</a></p>
+  <p>To remove your data from our server, use Settings → Danger zone → "Delete my account". This erases your member record, any messages queued for you, your encrypted recovery backups and your push address, then clears the phone. If you are the team Owner, the whole team is removed from the server: every member record, queued message, backup and redemption log. You can also ask us by email at <a href="mailto:support@evdiag.net">support@evdiag.net</a> — useful if you no longer have the phone. See also <a href="/support#delete-sync-data">How do I delete my online sync data?</a></p>
   <p>When an Owner removes a Distributor from the team, that Distributor's member record, queued messages and recovery backups are removed from the server as well. Queued messages are deleted on delivery or expire after at most 30 days.</p>
 
   <h2>7. Security</h2>
@@ -123,6 +126,7 @@
   <ul>
     <li><strong>Cloudflare</strong> — hosts our relay server (encrypted packages, routing identifiers, recovery backups) and this website.</li>
     <li><strong>Apple App Store / Google Play</strong> — app distribution and payments, under their own privacy policies.</li>
+    <li><strong>Google Firebase Cloud Messaging</strong> — delivers notifications to Android phones that allow them (push address and a fixed text).</li>
     <li><strong>RevenueCat</strong> — purchase validation (anonymous app user identifier and receipts).</li>
     <li><strong>Resend</strong> — delivers messages sent with the form on this website to our inbox.</li>
     <li><strong>Discord or Slack</strong> — receives crash reports only if you turn crash reporting on.</li>

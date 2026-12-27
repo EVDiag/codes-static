@@ -1,0 +1,37 @@
+# The website of the codes. app: static pages from public/, plus POST /api/contact (worker/index.js), which emails the
+# feedback form to CONTACT_TO through Resend.
+name = "codes-site"
+main = "worker/index.js"
+compatibility_date = "2026-12-17"
+# The live address. Cloudflare keeps its DNS record and certificate; the workers.dev address stays for checks.
+routes = [{ pattern = "codes.evdiag.net", custom_domain = true }]
+workers_dev = true
+preview_urls = true
+
+# `wrangler dev` would otherwise pretend to be codes.evdiag.net and be sent to https.
+[dev]
+host = "localhost"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+# Every request passes worker/index.js first: it sends http to https and answers /api/contact.
+run_worker_first = true
+
+[vars]
+CONTACT_TO = "support@evdiag.net"
+# Must be on a domain verified in Resend.
+CONTACT_FROM = "codes. website <noreply@evdiag.net>"
+
+# The one secret, set once in Cloudflare and never in this file:
+#   RESEND_API_KEY   from resend.com/api-keys, sending permission only
+
+# At most 5 messages a minute from one address. (The relay uses 2001 and 2002.)
+[[ratelimits]]
+name = "CONTACT_LIMIT"
+namespace_id = "2101"
+simple = { limit = 5, period = 60 }
+
+[observability]
+enabled = true

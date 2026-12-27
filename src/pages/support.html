@@ -1,0 +1,83 @@
+<div class="wrap narrow page">
+  <h1>Questions, bugs and ideas</h1>
+  <p class="lead">Write to us and a person answers, usually within a working day.</p>
+
+  <form class="contact" id="contact" action="/api/contact" method="post" novalidate>
+    <fieldset class="topics">
+      <legend>What is it about?</legend>
+      <label><input type="radio" name="topic" value="feedback" checked><span>Feedback</span></label>
+      <label><input type="radio" name="topic" value="idea"><span>An idea</span></label>
+      <label><input type="radio" name="topic" value="bug"><span>Something is wrong</span></label>
+      <label><input type="radio" name="topic" value="question"><span>A question</span></label>
+      <label><input type="radio" name="topic" value="team"><span>Team and pairing</span></label>
+      <label><input type="radio" name="topic" value="purchase"><span>A purchase</span></label>
+      <label><input type="radio" name="topic" value="delete"><span>Delete my data</span></label>
+      <label><input type="radio" name="topic" value="other"><span>Something else</span></label>
+    </fieldset>
+    <div class="field">
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" required maxlength="5000" rows="7" aria-describedby="message-hint message-error"></textarea>
+      <p class="hint" id="message-hint" data-hint="bug" hidden>What did you do, what did you expect, and what happened instead?</p>
+      <p class="hint" data-hint="delete" hidden>You can also do this in the app: <a href="#delete-sync-data">how to delete your data</a>.</p>
+      <p class="error" id="message-error"></p>
+    </div>
+    <div class="two">
+      <div class="field">
+        <label for="email">Your email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required maxlength="200" aria-describedby="email-hint email-error">
+        <p class="hint" id="email-hint">Only used to answer you.</p>
+        <p class="error" id="email-error"></p>
+      </div>
+      <div class="field">
+        <label for="name">Your name <span class="opt">(optional)</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="120" aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="device">Phone and app version <span class="opt">(optional)</span></label>
+      <input type="text" id="device" name="device" maxlength="200" placeholder="Galaxy S24, build 0711-2481" aria-describedby="device-hint device-error">
+      <p class="hint" id="device-hint">The version is in the app under Settings, About.</p>
+      <p class="error" id="device-error"></p>
+    </div>
+    <div class="trap" aria-hidden="true">
+      <label for="hp_check">Leave this field empty</label>
+      <input type="text" id="hp_check" name="hp_check" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
+    </div>
+    <button class="btn" type="submit">Send message</button>
+    <noscript><p class="failed">The form needs JavaScript. You can also write to <a href="mailto:support@evdiag.net">support@evdiag.net</a>.</p></noscript>
+    <div class="failed" id="failed" role="alert" hidden><p></p><p><a id="by-email" href="mailto:support@evdiag.net">Send it from your email app</a></p></div>
+  </form>
+  <div class="sent" id="sent" role="status" tabindex="-1" hidden>
+    <h2>Thank you. Your message is on its way.</h2>
+    <p>We answer to <b id="sent-to"></b>, usually within a working day.</p>
+    <p><button class="link" type="button" id="again">Write another one</button></p>
+  </div>
+  <p class="small">You can also write to <a href="mailto:support@evdiag.net">support@evdiag.net</a>.</p>
+
+  <h2 id="faq">Common questions</h2>
+  <details><summary>Do I need an account?</summary>
+    <p>No. There is no sign-up, no email and no password.</p></details>
+  <details><summary>Does it work without internet?</summary>
+    <p>On your own phone, yes: adding codes, handing them out, redeeming and the reports all work without a connection. In a team the phones need the internet to exchange codes and reports. If a phone is offline, what it has to send goes out by itself once it is connected again.</p></details>
+  <details><summary>Which phones does it run on?</summary>
+    <p>Android 8 or newer and iPhone with iOS 15 or newer. The app speaks English, Czech, Chinese and Thai.</p></details>
+  <details><summary>What does it cost?</summary>
+    <p>One phone with up to 200 codes is free. <b>Group of 3</b> (the Owner and two more phones) and <b>Group of 10</b> (the Owner and nine more) are one-time purchases without a subscription. Only the Owner pays. See the <a href="/#prices">prices</a>.</p></details>
+  <details><summary>How do I move to a new phone?</summary>
+    <p><b>In a team:</b> open the app on the new phone and restore with your Recovery Code. Your data and your place in the team come back, and the old phone is signed out.</p>
+    <p><b>On your own:</b> Settings, Data &amp; backup, <b>Export full backup</b>. Move the file to the new phone and choose <b>Import full backup</b> there. The file is not encrypted, so keep it somewhere safe and delete it afterwards.</p></details>
+  <details><summary>Is my data backed up?</summary>
+    <p><b>In a team</b> every phone keeps an encrypted backup on our server by itself. Only your Recovery Code opens it, so write the code down and keep it safe. We cannot recover it for you.</p>
+    <p><b>On your own</b> there is no cloud backup. The app keeps several copies on the phone, but they are gone if the phone is lost. Export a full backup now and then; the app reminds you after 14 days.</p></details>
+  <details><summary>How do I leave or end a team?</summary>
+    <p>A distributor can leave under Settings, Team, <b>Leave team</b>. The Owner ends the team for everyone with <b>Delete team for everyone</b>.</p></details>
+  <details><summary>I already bought a group. How do I get it back?</summary>
+    <p>Settings, <b>Unlock Pro</b>, <b>Restore purchase</b>, with the same Apple or Google account that made the purchase.</p></details>
+  <details><summary>Can I get a refund?</summary>
+    <p>Apple and Google handle refunds: <a href="https://reportaproblem.apple.com/">Apple</a>, <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a>.</p></details>
+  <details id="delete-sync-data"><summary>How do I delete my data?</summary>
+    <p><b>In the app:</b> Settings, Danger zone, <b>Delete my account</b>. This erases your member record, the messages waiting for you and your encrypted backups from our server, and then everything on the phone. If you are the Owner, this ends the team for everyone and removes every member's record, messages and backups and the list of redemptions.</p>
+    <p><b>Without the phone:</b> choose <a href="/support?topic=delete#contact">Delete my data</a> in the form above, or write to <a href="mailto:support@evdiag.net">support@evdiag.net</a>.</p>
+    <p>If you never joined a team there is nothing on our server. Uninstalling the app removes everything.</p></details>
+</div>

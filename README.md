@@ -1,52 +1,88 @@
 # codes-static
 
-Static website for [codes.evdiag.net](https://codes.evdiag.net).
+The website of the **codes.** app, [codes.evdiag.net](https://codes.evdiag.net): the home page, support with the
+feedback form, the privacy policy and the terms.
 
-This is the public site for the **codes.** mobile app — landing page, privacy policy, terms of use, and support FAQ. Hosted on GitHub Pages with a custom domain.
+It is a Cloudflare Worker called `codes-site`: static pages from `public/`, plus one small endpoint, `POST /api/contact`,
+which emails the feedback form to `support@evdiag.net` through Resend. No cookies, no analytics, nothing loaded from
+other sites.
 
-## Files
+> **During the move (since December 2026):** the old pages in the repo root (`index.html`, `support.html`,
+> `privacy.html`, `terms.html`, `404.html`, `style.css`, `contact.js`, the `*.json` texts, `CNAME`, `.well-known/`)
+> are still what GitHub Pages serves at codes.evdiag.net. They go away after the address has been switched to
+> Cloudflare; see [Switching the address](#switching-the-address). Change the site in `src/` and `public/assets/`, not
+> there.
 
-| File | Purpose |
+## Where things are
+
+| Path | What it is |
 |---|---|
-| `index.html` | Landing page with store links and feature overview |
-| `privacy.html` | Privacy policy (required by Apple App Store + Google Play) |
-| `terms.html` | Terms of use |
-| `support.html` | Support contact + FAQ |
-| `404.html` | Custom 404 |
-| `style.css` | Shared CSS for all pages |
-| `CNAME` | GitHub Pages custom domain (`codes.evdiag.net`) |
-| `.well-known/apple-app-site-association` | iOS Universal Links manifest (template — fill in Apple Team ID) |
-| `.well-known/assetlinks.json` | Android App Links manifest (template — fill in SHA-256 fingerprint) |
+| `src/pages/*.html` | The text of each page, without the frame around it |
+| `src/sample-campaigns.json` | The made-up café behind the sample report on the home page |
+| `build.mjs` | Puts frame and pages together and writes `public/*.html`, `sitemap.xml` and `robots.txt` |
+| `public/` | What visitors get. The `.html` files are built: edit `src/`, then build |
+| `public/assets/` | Styles, form script, fonts, pictures, store badges |
+| `public/_headers` | Security headers and caching |
+| `worker/index.js` | The feedback form's endpoint |
+| `test/` | Tests of that endpoint; nothing is really sent |
+| `tools/` | Makes the pictures from the real app |
+| `wrangler.toml` | The Cloudflare settings, including the form's address |
 
-## Local preview
+## Changing the site
 
-```bash
-# Any static server works. Examples:
-python3 -m http.server 8000
-# or
-npx serve .
-```
-
-## Deploy
-
-Changes merged to `main` deploy automatically via GitHub Pages. Since 2026-12-18 changes arrive as pull requests from
-`claude/...` branches; after merging one, bring the PC copy up to date:
+Node 20 or newer; nothing to install for the build and the tests.
 
 ```powershell
 cd C:\Users\rfmot\promo-codes-static
-git pull
+node build.mjs
+node --test
+npx wrangler dev
 ```
 
-Site updates within ~1 minute of the merge. The local folder is `promo-codes-static` (not `codes-static`).
+`npx wrangler dev` shows the site at http://localhost:8787. Without the Resend key the form answers that it is not
+switched on, which is the expected result there.
 
-## Universal Links / App Links setup (deferred)
+Commit `public/` together with `src/`: Cloudflare publishes `public/` as it is in the repo and builds nothing.
 
-Both `.well-known` files contain placeholder values that must be replaced before iOS Universal Links or Android App Links will work:
+**When the app is in the stores:** set `PLAY_LIVE` or `APPLE_LIVE` to `true` at the top of `build.mjs` and build. The
+"coming soon" line becomes the store badge.
 
-- **Apple Team ID** (10 characters): developer.apple.com → Membership → Team ID. Replace `REPLACE_WITH_APPLE_TEAM_ID` in `apple-app-site-association`.
-- **Android SHA-256 fingerprint**: from Play Console after first AAB upload → Setup → App integrity → App signing key certificate → "SHA-256 certificate fingerprint". Remove the colons (uppercase hex) and paste into `assetlinks.json`.
+**New app pictures:** `node tools/capture-app.mjs <codes repo> <folder>`, then `python3 tools/make-images.py <folder>
+<codes repo>`, and `node tools/make-preview.mjs <codes repo>` for the picture shown with shared links. Each file says
+what it needs at the top.
 
-Neither is required for the basic landing/privacy/terms/support pages to work.
+## Setting it up in Cloudflare (once)
+
+1. Cloudflare dashboard, **Workers & Pages**, **Create application**, connect this repository. Project name
+   `codes-site`, production branch `main`, no build command, deploy command `npx wrangler deploy`. From then on every
+   merge to `main` publishes the site.
+2. Make a key at [resend.com/api-keys](https://resend.com/api-keys) with **Sending access** for `evdiag.net` only, and
+   add it to the Worker: **Settings**, **Variables and secrets**, type **Secret**, name `RESEND_API_KEY`. It never goes
+   into this repository.
+3. Open https://codes-site.evdiag.workers.dev/support, send a message and check that it arrives.
+
+## Switching the address
+
+Only after the form has been tested on the workers.dev address. The app links to `/privacy`, `/terms`, `/support` and
+`/support#delete-sync-data`; all four exist on the new site, so nothing in the app changes.
+
+1. GitHub, this repository, **Settings**, **Pages**: remove the custom domain.
+2. Cloudflare, `evdiag.net`, **DNS**: delete the `codes` CNAME that points to `evdiag.github.io`.
+3. Right after that, the Worker `codes-site`, **Settings**, **Domains & Routes**, **Add**, **Custom domain**:
+   `codes.evdiag.net`. Cloudflare makes the DNS record and the certificate itself. The site can be away for a few
+   minutes.
+4. Clean up with a pull request: delete the old root files listed at the top, and write the domain into
+   `wrangler.toml`:
+
+   ```toml
+   routes = [{ pattern = "codes.evdiag.net", custom_domain = true }]
+   ```
+
+**To go back:** remove the custom domain from the Worker, add the CNAME `codes` → `evdiag.github.io` again (DNS only,
+grey cloud) and enter the custom domain in GitHub Pages again.
+
+The old `.well-known` files for opening links in the app only ever held placeholders, so the new site leaves them out.
+They come back when the app uses such links.
 
 ## Contact
 

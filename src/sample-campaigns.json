@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Opening week",
+  "given": 140,
+  "redeemed": 118,
+  "weekdaySunFirst": [
+   17,
+   6,
+   6,
+   6,
+   22,
+   30,
+   31
+  ],
+  "days": 6.7
+ },
+ {
+  "name": "Jazz night",
+  "given": 88,
+  "redeemed": 77,
+  "weekdaySunFirst": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   77,
+   0
+  ],
+  "days": 8.1
+ },
+ {
+  "name": "Gift cards",
+  "given": 56,
+  "redeemed": 31,
+  "weekdaySunFirst": [
+   0,
+   1,
+   4,
+   4,
+   3,
+   7,
+   12
+  ],
+  "days": 7.5
+ },
+ {
+  "name": "Newsletter 15%",
+  "given": 120,
+  "redeemed": 0,
+  "weekdaySunFirst": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "days": null
+ }
+]

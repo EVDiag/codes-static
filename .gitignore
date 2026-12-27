@@ -1,2 +1,5 @@
 mnt/
 _to_delete/
+node_modules/
+.wrangler/
+.dev.vars*

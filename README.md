@@ -60,8 +60,8 @@ cd C:\Users\rfmot\promo-codes-static
 npx wrangler deploy
 ```
 
-The first time creates the Worker `codes-site` at https://codes-site.evdiag.workers.dev. It touches neither the relay
-nor codes.evdiag.net.
+This publishes the Worker `codes-site` at https://codes.evdiag.net and, for checks, at
+https://codes-site.evdiag.workers.dev. It does not touch the relay.
 
 **The form's key (once):** at [resend.com/api-keys](https://resend.com/api-keys) make a key with **Sending access** for
 `evdiag.net` only, then run `npx wrangler secret put RESEND_API_KEY` in the same folder and paste it. It never goes into
@@ -76,20 +76,15 @@ this repository. Then open https://codes-site.evdiag.workers.dev/support, send a
 Only after the form has been tested on the workers.dev address. The app links to `/privacy`, `/terms`, `/support` and
 `/support#delete-sync-data`; all four exist on the new site, so nothing in the app changes.
 
-1. GitHub, this repository, **Settings**, **Pages**: remove the custom domain.
-2. Cloudflare, `evdiag.net`, **DNS**: delete the `codes` CNAME that points to `evdiag.github.io`.
-3. Right after that, the Worker `codes-site`, **Settings**, **Domains & Routes**, **Add**, **Custom domain**:
-   `codes.evdiag.net`. Cloudflare makes the DNS record and the certificate itself. The site can be away for a few
-   minutes.
-4. Clean up with a pull request: delete the old root files listed at the top, and write the domain into
-   `wrangler.toml`:
+1. `npx wrangler deploy`. The address is in `wrangler.toml` (`routes`). Wrangler says that `codes.evdiag.net` already has a
+   DNS record and asks whether to point it to this Worker: answer **y**. That replaces the CNAME to `evdiag.github.io`,
+   and Cloudflare makes the certificate itself. The address can be away for a few minutes.
+2. Check https://codes.evdiag.net and send one message with the form.
+3. Clean up with a pull request: delete the old root files listed at the top.
 
-   ```toml
-   routes = [{ pattern = "codes.evdiag.net", custom_domain = true }]
-   ```
-
-**To go back:** remove the custom domain from the Worker, add the CNAME `codes` → `evdiag.github.io` again (DNS only,
-grey cloud) and enter the custom domain in GitHub Pages again.
+**To go back:** remove the custom domain from the Worker (dashboard, `codes-site`, **Settings**, **Domains & Routes**) and
+`routes` from `wrangler.toml`, then add the CNAME `codes` → `evdiag.github.io` again (DNS only, grey cloud). GitHub Pages
+still knows the address as long as the `CNAME` file is in this repository.
 
 The old `.well-known` files for opening links in the app only ever held placeholders, so the new site leaves them out.
 They come back when the app uses such links.

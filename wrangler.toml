@@ -3,6 +3,8 @@
 name = "codes-site"
 main = "worker/index.js"
 compatibility_date = "2026-12-17"
+# The live address. Cloudflare keeps its DNS record and certificate; the workers.dev address stays for checks.
+routes = [{ pattern = "codes.evdiag.net", custom_domain = true }]
 workers_dev = true
 preview_urls = true
 

@@ -1,7 +1,7 @@
 # codes-static
 
-The website of the **codes.** app, [codes.evdiag.net](https://codes.evdiag.net): the home page, support with the
-feedback form, the privacy policy and the terms.
+The website of the **codes.** app, [codes.evdiag.net](https://codes.evdiag.net): a marketing home page, the features,
+campaign ideas, support with the feedback form, the privacy policy and the terms.
 
 It is a Cloudflare Worker called `codes-site`: static pages from `public/`, plus one small endpoint, `POST /api/contact`,
 which emails the feedback form to `support@evdiag.net` through Resend. No cookies, no analytics, nothing loaded from
@@ -14,13 +14,13 @@ It replaced the old GitHub Pages site on 2026-12-27.
 | Path | What it is |
 |---|---|
 | `src/pages/*.html` | The text of each page, without the frame around it |
-| `src/sample-campaigns.json` | The made-up café behind the sample report on the home page |
+| `src/sample-campaigns.json` | The numbers of the made-up campaigns on the home page; its charts are drawn from them |
 | `build.mjs` | Puts frame and pages together and writes `public/*.html`, `sitemap.xml` and `robots.txt` |
 | `public/` | What visitors get. The `.html` files are built: edit `src/`, then build |
 | `public/assets/` | Styles, form script, fonts, pictures, store badges |
 | `public/_headers` | Security headers and caching |
 | `worker/index.js` | The feedback form's endpoint |
-| `test/` | Tests of that endpoint; nothing is really sent |
+| `test/` | Tests of that endpoint (nothing is really sent) and of the links, pictures and headers of the pages |
 | `tools/` | Makes the pictures from the real app |
 | `wrangler.toml` | The Cloudflare settings, including the form's address |
 
@@ -40,12 +40,22 @@ switched on, which is the expected result there.
 
 Commit `public/` together with `src/`: Cloudflare publishes `public/` as it is in the repo and builds nothing.
 
-**When the app is in the stores:** set `PLAY_LIVE` or `APPLE_LIVE` to `true` at the top of `build.mjs` and build. The
-"coming soon" line becomes the store badge.
+**The store badges** are on since 2026-12-27, a little ahead of the public listings. To show "coming soon" for a store
+instead, set `PLAY_LIVE` or `APPLE_LIVE` to `false` at the top of `build.mjs` and build.
 
-**New app pictures:** `node tools/capture-app.mjs <codes repo> <folder>`, then `python3 tools/make-images.py <folder>
-<codes repo>`, and `node tools/make-preview.mjs <codes repo>` for the picture shown with shared links. Each file says
-what it needs at the top.
+**A new page:** add it to `PAGES` in `build.mjs` and to `public/_headers` (the tests say so if one is missing).
+
+**The look** follows the store pictures in `EVDiag/codes` (`store-assets/`): the same colours, the same invented street and
+the same numbers, so the stores and the site tell one story. When the app or those pictures change:
+
+1. In the codes repo: `node store-assets/src/capture.mjs ios <folder>` runs the real app with the made-up campaigns.
+2. Here: `node tools/make-pictures.mjs <folder> <codes repo>`, then `node build.mjs`.
+3. `node tools/make-preview.mjs <codes repo>` for the picture shown with shared links (needs `npx wrangler dev` running).
+
+`python3 tools/make-icons.py <codes repo>` makes the site's icons from the app icon.
+
+**What the texts may say:** only what the released app does. Shops, guests and numbers are invented and the pages say so;
+no invented reviews or results.
 
 ## Publishing
 

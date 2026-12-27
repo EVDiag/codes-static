@@ -1,62 +1,95 @@
-[
- {
-  "name": "Opening week",
-  "given": 140,
-  "redeemed": 118,
-  "weekdaySunFirst": [
-   17,
-   6,
-   6,
-   6,
-   22,
-   30,
-   31
-  ],
-  "days": 6.7
+{
+ "money": {
+  "issued": 10116,
+  "redeemed": 6218,
+  "outstanding": 3898,
+  "currency": "EUR"
  },
- {
-  "name": "Jazz night",
-  "given": 88,
-  "redeemed": 77,
-  "weekdaySunFirst": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   77,
-   0
-  ],
-  "days": 8.1
- },
- {
-  "name": "Gift cards",
-  "given": 56,
-  "redeemed": 31,
-  "weekdaySunFirst": [
-   0,
-   1,
-   4,
-   4,
-   3,
-   7,
-   12
-  ],
-  "days": 7.5
- },
- {
-  "name": "Newsletter 15%",
-  "given": 120,
-  "redeemed": 0,
-  "weekdaySunFirst": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "days": null
- }
-]
+ "issued": 310,
+ "redeemed": 205,
+ "week": [
+  10,
+  5,
+  9,
+  18,
+  22,
+  66,
+  75
+ ],
+ "hour": [
+  0,
+  0,
+  5,
+  37,
+  19,
+  49,
+  95,
+  0
+ ],
+ "avgDays": 9.817130758807588,
+ "campaigns": [
+  {
+   "name": "Coffee for two",
+   "type": "voucher",
+   "issuer": "Bean Lane Café",
+   "total": 100,
+   "available": 36,
+   "given": 64,
+   "redeemed": 47
+  },
+  {
+   "name": "Open-air concert",
+   "type": "voucher",
+   "issuer": "Old Town Quarter",
+   "total": 200,
+   "available": 80,
+   "given": 120,
+   "redeemed": 98
+  },
+  {
+   "name": "Wine tasting",
+   "type": "voucher",
+   "issuer": "The Cellar",
+   "total": 80,
+   "available": 32,
+   "given": 48,
+   "redeemed": 27
+  },
+  {
+   "name": "Welcome haircut",
+   "type": "voucher",
+   "issuer": "Studio Mira",
+   "total": 70,
+   "available": 28,
+   "given": 42,
+   "redeemed": 19
+  },
+  {
+   "name": "Spa afternoon",
+   "type": "voucher",
+   "issuer": "Linden Spa",
+   "total": 50,
+   "available": 14,
+   "given": 36,
+   "redeemed": 14
+  },
+  {
+   "name": "Web shop codes",
+   "type": "promo",
+   "issuer": "",
+   "total": 250,
+   "available": 110,
+   "given": 140,
+   "redeemed": 0
+  },
+  {
+   "name": "Newsletter gift",
+   "type": "promo",
+   "issuer": "",
+   "total": 150,
+   "available": 90,
+   "given": 60,
+   "redeemed": 0
+  }
+ ]
+}

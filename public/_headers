@@ -9,6 +9,10 @@
 # no-transform keeps Cloudflare from adding its own analytics script to the pages (it is on for all of evdiag.net).
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/features
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ideas
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /support
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /privacy

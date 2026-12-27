@@ -9,15 +9,19 @@ const at = p => new URL(p, import.meta.url);
 const read = p => readFileSync(at(p), 'utf8');
 
 const SITE = 'https://codes.evdiag.net';
-// Set a store to true when its listing is public (open the address signed out). Until then the page says "coming soon".
-const PLAY_LIVE = false;
-const APPLE_LIVE = false;
+// Both badges are on since 2026-12-27, a little ahead of the listings. Set a store to false to say "coming soon" instead.
+const PLAY_LIVE = true;
+const APPLE_LIVE = true;
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.rfmot.promocodes';
 const APPLE_URL = 'https://apps.apple.com/app/id6772552895';
 
 const PAGES = [
-  { file: 'index', path: '/', title: 'codes. Vouchers, tickets and promo codes from your phone',
-    description: 'Run voucher, ticket and promo code campaigns from your phone: design them, hand them out, check them at the counter and see which campaign brought people in.' },
+  { file: 'index', path: '/', color: '#7A2E2E', title: 'codes. Voucher, ticket and promo code campaigns in your pocket',
+    description: 'Make vouchers, tickets and promo codes on your phone, hand them out, scan them at the counter and see which campaign brought people in. Free for one phone.' },
+  { file: 'features', path: '/features', title: 'Features · codes.',
+    description: 'Everything codes. does for a voucher campaign: 21 designs, sending and printing, scanning, reports, work in a team, and no sign-up.' },
+  { file: 'ideas', path: '/ideas', title: 'Campaign ideas for cafés, salons, hotels, events and shops · codes.',
+    description: 'Eight voucher and promo code campaigns you could start this week, with what to hand out, to whom, and what to look at afterwards.' },
   { file: 'support', path: '/support', title: 'Support and feedback · codes.',
     description: 'Send feedback, an idea or a bug report for the codes. app, and find answers to common questions.' },
   { file: 'privacy', path: '/privacy', title: 'Privacy policy · codes.',
@@ -26,45 +30,41 @@ const PAGES = [
   { file: '404', path: null, title: 'Page not found · codes.', description: '' },
 ];
 
-// ---- the sample report on the home page ------------------------------------------------------------------------
-// The numbers come from the app itself: tools/capture-app.mjs loads them into the app that the pictures show.
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const PICTURE = { 'Opening week': 'coffee', 'Jazz night': 'jazz', 'Gift cards': 'gift' };
-const campaigns = JSON.parse(read('src/sample-campaigns.json')).filter(c => c.redeemed).map(c => {
-  const week = [...c.weekdaySunFirst.slice(1), c.weekdaySunFirst[0]];
-  return { ...c, id: PICTURE[c.name], week, open: c.given - c.redeemed, rate: Math.round(c.redeemed / c.given * 100), best: week.indexOf(Math.max(...week)) };
-});
+// ---- the sample campaigns ---------------------------------------------------------------------------------------
+// The numbers come from the app itself: tools/make-pictures.mjs copies them from the run that made the pictures.
+const sample = JSON.parse(read('src/sample-campaigns.json'));
+const named = Object.fromEntries(sample.campaigns.map(c => [c.name, { ...c, out: c.given - c.redeemed, rate: Math.round(c.redeemed / c.given * 100) }]));
+const concert = named['Open-air concert'];
+const STYLE = { 'Open-air concert': 'ink', 'Coffee for two': 'maroon', 'Wine tasting': 'plum', 'Welcome haircut': 'blue', 'Spa afternoon': 'olive', 'Web shop codes': 'green' };
+const TICKET = 'M4 0H26A3 3 0 0 0 32 0H36A4 4 0 0 1 40 4V18A4 4 0 0 1 36 22H32A3 3 0 0 0 26 22H4A4 4 0 0 1 0 18V4A4 4 0 0 1 4 0Z';
 
-function weekChart(c) {
-  const max = Math.max(...c.week), top = 24, full = 116, slot = 52, w = 34;
-  const bars = c.week.map((n, i) => {
-    const h = n ? Math.max(3, Math.round(n / max * full)) : 0, x = i * slot + (slot - w) / 2, y = top + full - h;
-    return `<rect class="${i === c.best ? 'best' : ''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`
-      + (n ? `<text class="n" x="${x + w / 2}" y="${y - 7}">${n}</text>` : '')
-      + `<text x="${x + w / 2}" y="${top + full + 20}">${DAYS[i]}</text>`;
-  }).join('');
-  const words = c.week.map((n, i) => `${DAY_NAMES[i]} ${n}`).join(', ');
-  return `<svg class="week" viewBox="0 0 ${7 * slot} ${top + full + 28}" role="img" aria-label="Redeemed by weekday: ${words}">${bars}</svg>`;
-}
+// One small ticket for every ticket of the concert.
+const tickets = `<svg class="tickets" viewBox="0 0 ${20 * 46 - 6} ${10 * 28 - 6}" role="img" aria-label="${concert.total} tickets: ${concert.redeemed} came back, ${concert.out} are still out, ${concert.available} wait to be handed out."><defs><path id="ticket" d="${TICKET}"/></defs>${
+  Array.from({ length: concert.total }, (_, i) => `<use href="#ticket" class="${i < concert.redeemed ? 'in' : i < concert.given ? 'out' : 'left'}" x="${i % 20 * 46}" y="${Math.floor(i / 20) * 28}"/>`).join('')}</svg>`;
 
-const report = `<div class="board">
-      <fieldset class="tabs"><legend class="sr">Campaign</legend>
-        ${campaigns.map((c, i) => `<label><input type="radio" name="campaign" value="${c.id}"${i ? '' : ' checked'}><span>${c.name}</span></label>`).join('\n        ')}
-      </fieldset>
-      ${campaigns.map(c => `<div class="panel" data-campaign="${c.id}">
-        <div class="result">
-          <p class="rate"><b>${c.rate}%</b> came back</p>
-          <p class="says">${c.redeemed} of ${c.given} were redeemed, ${c.week[c.best] === c.redeemed ? `all on a ${DAY_NAMES[c.best]}` : `most of them on a ${DAY_NAMES[c.best]}`}, ${c.days.toFixed(1)} days after they were handed out on average.</p>
-          <svg class="split" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="rest" width="100" height="6"/><rect class="back" width="${c.rate}" height="6"/></svg>
-          <p class="key"><span class="k back">${c.redeemed} redeemed</span><span class="k rest">${c.open} still open</span></p>
-        </div>
-        <div class="when">
-          <h3>Redeemed by weekday</h3>
-          ${weekChart(c)}
-        </div>
-      </div>`).join('\n      ')}
-    </div>`;
+// Redemption rates as torn-off tickets: 100% would be the full width of the page.
+const rates = `<ul class="rates">${Object.values(named).filter(c => c.type === 'voucher').sort((x, y) => y.rate - x.rate).map(c => `
+      <li class="${STYLE[c.name]}"><p class="wrap"><b>${c.name}</b> ${c.redeemed} of ${c.given}</p>
+        <svg class="bar" width="100%" height="76" aria-hidden="true"><rect width="${c.rate}%" height="76" rx="12"/><rect width="20" height="76"/><svg x="${c.rate}%" overflow="visible"><circle cx="-118" cy="0" r="9"/><circle cx="-118" cy="76" r="9"/><path d="M-118 16V62"/><text x="-59" y="51">${c.rate}%</text></svg></svg><span class="sr">${c.rate} percent redeemed</span></li>`).join('')}
+    </ul>`;
+
+// Redeemed by weekday, one ticket for five vouchers.
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days = [...sample.week.slice(1), sample.week[0]], best = Math.max(...days);
+const week = (() => {
+  const slot = 92, step = 25, base = 60 + Math.round(best / 5) * step;
+  return `<svg class="weekdays" viewBox="0 0 ${7 * slot} ${base + 40}" role="img" aria-label="Redeemed by weekday: ${days.map((n, i) => `${DAYS[i]} ${n}`).join(', ')}"><defs><path id="slip" d="M5 0H52A4 4 0 0 0 60 0H71A5 5 0 0 1 76 5V15A5 5 0 0 1 71 20H60A4 4 0 0 0 52 20H5A5 5 0 0 1 0 15V5A5 5 0 0 1 5 0Z"/></defs>${days.map((n, i) => {
+    const count = Math.max(1, Math.round(n / 5)), x = i * slot + 8;
+    return `<g class="${n === best ? 'best' : i === 4 ? 'good' : ''}">${Array.from({ length: count }, (_, j) => `<use href="#slip" x="${x + ((j * 7 + i * 3) % 3 - 1) * 2}" y="${base - (j + 1) * step}"/>`).join('')}<text class="n" x="${x + 38}" y="${base - count * step - 12}">${n}</text><text x="${x + 38}" y="${base + 28}">${DAYS[i]}</text></g>`;
+  }).join('')}</svg>`;
+})();
+
+const folders = ['Open-air concert', 'Coffee for two', 'Wine tasting', 'Spa afternoon', 'Web shop codes'].map(name => {
+  const c = named[name], voucher = c.type === 'voucher', back = voucher ? c.redeemed : c.given, out = voucher ? c.out : 0, share = n => (n / c.total * 100).toFixed(1);
+  return `<div class="folder ${STYLE[name]}"><p><b>${name}</b><span>${c.total} ${voucher ? 'vouchers' : 'codes'}</span></p><svg width="100%" height="16" aria-hidden="true"><rect class="rest" width="100%" height="16" rx="4"/>${out ? `<rect class="out" width="${share(back + out)}%" height="16" rx="4"/>` : ''}<rect class="back" width="${share(back)}%" height="16" rx="4"/></svg><p>${voucher ? `${back} redeemed, ${out} still out, ${c.available} left` : `${back} given, ${c.available} left`}</p></div>`;
+}).join('\n      ');
+
+// The wall of vouchers behind "Vouchers worth keeping".
+const wall = names => names.map(n => `<img${/coffee|wine|garage|portrait/.test(n) ? ' class="stub"' : ''} src="/assets/img/voucher-${n}.webp" width="1000" height="420" loading="lazy" alt="">`).join('');
 
 // ---- store links -----------------------------------------------------------------------------------------------
 const badges = [
@@ -78,7 +78,7 @@ const stores = [
 ].filter(Boolean).join('\n    ');
 
 // ---- the shell -------------------------------------------------------------------------------------------------
-const NAV = [['/#how', 'How it works'], ['/#reports', 'Reports'], ['/#prices', 'Prices'], ['/support', 'Support and feedback']];
+const NAV = [['/features', 'Features'], ['/ideas', 'Ideas'], ['/#prices', 'Prices'], ['/support', 'Support']];
 const brand = '<a class="brand" href="/" aria-label="codes. home">codes<i>.</i></a>';
 
 function shell(page, body) {
@@ -100,7 +100,7 @@ ${page.path ? `<meta name="description" content="${page.description}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="#F4EFE3">
+<meta name="theme-color" content="${page.color || '#F4EFE3'}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -109,7 +109,7 @@ ${page.path ? `<meta name="description" content="${page.description}">
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 ${page.file === 'support' ? '<script src="/assets/form.js" defer></script>\n' : ''}</head>
-<body>
+<body class="${page.file}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   ${brand}
@@ -120,7 +120,7 @@ ${body.trim()}
 </main>
 <footer><div class="wrap">
   ${brand}
-  <nav aria-label="Footer"><a href="/support">Support and feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@evdiag.net">support@evdiag.net</a></nav>
+  <nav aria-label="Footer"><a href="/features">Features</a><a href="/ideas">Campaign ideas</a><a href="/support">Support and feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@evdiag.net">support@evdiag.net</a></nav>
   <p>Made by <a href="https://evdiag.net">EVDiag</a>. © 2026</p>
 </div></footer>
 </body>
@@ -135,7 +135,11 @@ const stamped = html => html.replace(/(src|href)="(\/assets\/[^"?]+)"/g, (whole,
   return `${attr}="${path}?v=${createHash('sha256').update(readFileSync(at('public' + path))).digest('hex').slice(0, 10)}"`;
 });
 
-const fill = { stores, report, 'coffee.redeemed': campaigns.find(c => c.id === 'coffee').redeemed };
+const fill = {
+  stores, tickets, rates, week, folders, 'concert.redeemed': concert.redeemed, 'concert.out': concert.out, 'concert.available': concert.available,
+  weekend: days[4] + days[5], redeemed: sample.redeemed, days: sample.avgDays.toFixed(1), open: sample.money.outstanding.toLocaleString('en-GB'),
+  'wall.a': wall(['cake', 'garage', 'spa', 'climbing', 'portrait', 'wine', 'dinner']), 'wall.b': wall(['concert', 'coffee', 'repair', 'dinner', 'museum', 'cake', 'garage']),
+};
 for (const page of PAGES) {
   const body = read(`src/pages/${page.file}.html`).replace(/\{\{([\w.]+)\}\}/g, (_, k) => {
     if (!(k in fill)) throw new Error('unknown placeholder: ' + k);

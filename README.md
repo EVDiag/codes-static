@@ -76,11 +76,13 @@ this repository. Then open https://codes-site.evdiag.workers.dev/support, send a
 Only after the form has been tested on the workers.dev address. The app links to `/privacy`, `/terms`, `/support` and
 `/support#delete-sync-data`; all four exist on the new site, so nothing in the app changes.
 
-1. `npx wrangler deploy`. The address is in `wrangler.toml` (`routes`). Wrangler says that `codes.evdiag.net` already has a
-   DNS record and asks whether to point it to this Worker: answer **y**. That replaces the CNAME to `evdiag.github.io`,
-   and Cloudflare makes the certificate itself. The address can be away for a few minutes.
-2. Check https://codes.evdiag.net and send one message with the form.
-3. Clean up with a pull request: delete the old root files listed at the top.
+1. Cloudflare, `evdiag.net`, **DNS**, **Records**: delete the record `CNAME` `codes` → `evdiag.github.io` (DNS only, TTL
+   Auto). Wrangler refuses to replace it (error 100117).
+2. Right after that, `npx wrangler deploy`. The address is in `wrangler.toml` (`routes`); Cloudflare makes the new record
+   and the certificate itself. Do not open the address between the two steps: a "not found" can be remembered for up to
+   half an hour.
+3. Check https://codes.evdiag.net and send one message with the form.
+4. Clean up with a pull request: delete the old root files listed at the top.
 
 **To go back:** remove the custom domain from the Worker (dashboard, `codes-site`, **Settings**, **Domains & Routes**) and
 `routes` from `wrangler.toml`, then add the CNAME `codes` → `evdiag.github.io` again (DNS only, grey cloud). GitHub Pages

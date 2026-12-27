@@ -51,15 +51,25 @@ Commit `public/` together with `src/`: Cloudflare publishes `public/` as it is i
 <codes repo>`, and `node tools/make-preview.mjs <codes repo>` for the picture shown with shared links. Each file says
 what it needs at the top.
 
-## Setting it up in Cloudflare (once)
+## Publishing
 
-1. Cloudflare dashboard, **Workers & Pages**, **Create application**, connect this repository. Project name
-   `codes-site`, production branch `main`, no build command, deploy command `npx wrangler deploy`. From then on every
-   merge to `main` publishes the site.
-2. Make a key at [resend.com/api-keys](https://resend.com/api-keys) with **Sending access** for `evdiag.net` only, and
-   add it to the Worker: **Settings**, **Variables and secrets**, type **Secret**, name `RESEND_API_KEY`. It never goes
-   into this repository.
-3. Open https://codes-site.evdiag.workers.dev/support, send a message and check that it arrives.
+From the PC, with the same Cloudflare sign-in as the relay:
+
+```powershell
+cd C:\Users\rfmot\promo-codes-static
+npx wrangler deploy
+```
+
+The first time creates the Worker `codes-site` at https://codes-site.evdiag.workers.dev. It touches neither the relay
+nor codes.evdiag.net.
+
+**The form's key (once):** at [resend.com/api-keys](https://resend.com/api-keys) make a key with **Sending access** for
+`evdiag.net` only, then run `npx wrangler secret put RESEND_API_KEY` in the same folder and paste it. It never goes into
+this repository. Then open https://codes-site.evdiag.workers.dev/support, send a message and check that it arrives.
+
+**Publishing at every merge instead (optional):** Cloudflare dashboard, the Worker `codes-site`, **Settings**,
+**Builds**, connect this repository with production branch `main`, no build command and the deploy command
+`npx wrangler deploy`.
 
 ## Switching the address
 

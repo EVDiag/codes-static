@@ -40,8 +40,8 @@ switched on, which is the expected result there.
 
 Commit `public/` together with `src/`: Cloudflare publishes `public/` as it is in the repo and builds nothing.
 
-**When the app is in the stores:** set `PLAY_LIVE` or `APPLE_LIVE` to `true` at the top of `build.mjs` and build. The
-"coming soon" line becomes the store badge.
+**The store badges** are on since 2026-12-27, a little ahead of the public listings. To show "coming soon" for a store
+instead, set `PLAY_LIVE` or `APPLE_LIVE` to `false` at the top of `build.mjs` and build.
 
 **New app pictures:** `node tools/capture-app.mjs <codes repo> <folder>`, then `python3 tools/make-images.py <folder>
 <codes repo>`, and `node tools/make-preview.mjs <codes repo>` for the picture shown with shared links. Each file says

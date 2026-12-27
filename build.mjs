@@ -9,9 +9,9 @@ const at = p => new URL(p, import.meta.url);
 const read = p => readFileSync(at(p), 'utf8');
 
 const SITE = 'https://codes.evdiag.net';
-// Set a store to true when its listing is public (open the address signed out). Until then the page says "coming soon".
-const PLAY_LIVE = false;
-const APPLE_LIVE = false;
+// Both badges are on since 2026-12-27, a little ahead of the listings. Set a store to false to say "coming soon" instead.
+const PLAY_LIVE = true;
+const APPLE_LIVE = true;
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.rfmot.promocodes';
 const APPLE_URL = 'https://apps.apple.com/app/id6772552895';
 

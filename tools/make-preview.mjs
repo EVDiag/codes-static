@@ -16,14 +16,14 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.goto(address, { waitUntil: 'networkidle' });
 await page.evaluate(async () => {
   const art = document.querySelector('.hero-art').outerHTML;
-  document.body.innerHTML = `<div class="shot"><div class="words"><div class="brand">codes<i>.</i></div>
-    <h1>Hand out<br>vouchers.<br>See who<br>came back.</h1></div>${art}</div>`;
+  document.body.innerHTML = `<div class="shot maroon"><div class="words"><div class="brand">codes<i>.</i></div>
+    <h1>Every<br>campaign in<br>your pocket</h1></div>${art}</div>`;
   const css = new CSSStyleSheet();
-  css.replaceSync(`.shot { position: relative; width: 1200px; height: 630px; overflow: hidden; }
-    .words { position: absolute; left: 64px; top: 48px; } .words .brand { font-size: 52px; }
-    .words h1 { font-size: 92px; line-height: .98; margin: 62px 0 0; }
-    .shot .hero-art { position: absolute; right: 60px; top: 36px; width: 570px; }
-    .shot .v1 { top: 64px; } .shot .v2 { top: 230px; } .shot .v3 { top: 392px; }`);
+  css.replaceSync(`.shot { position: relative; width: 1200px; height: 630px; overflow: hidden; } .t { animation: none !important; }
+    .words { position: absolute; left: 64px; top: 44px; z-index: 1; } .words .brand, .words .brand i { font-size: 54px; color: inherit; }
+    .words h1 { font-size: 112px; line-height: .94; margin: 74px 0 0; }
+    .shot .hero-art { position: absolute; left: 620px; top: 0; width: 600px; height: 630px; margin: 0; }
+    .shot .hero-art .phone { top: 96px; } .shot .t1 { top: 16px; } .shot .t2 { top: 120px; } .shot .t3 { top: 520px; } .shot .t4 { top: 380px; }`);
   document.adoptedStyleSheets = [css];
   await document.fonts.ready;
   await Promise.all([...document.images].map(i => i.decode()));

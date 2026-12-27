@@ -1,107 +1,237 @@
-<section class="hero wrap">
-  <div class="hero-text">
-    <h1>Hand out vouchers. See&nbsp;who came back.</h1>
-    <p class="lead">codes. runs voucher, ticket and promo code campaigns from your phone. Make them, hand them out, check them at the counter, and see which campaign brought people in.</p>
-    {{stores}}
-  </div>
-  <div class="hero-art">
-    <img class="phone" src="/assets/img/app-campaign.webp" width="780" height="1576" alt="The app on a phone: the campaign Opening week with 60 vouchers left, 140 given and {{coffee.redeemed}} redeemed.">
-    <img class="v v1" src="/assets/img/voucher-jazz.webp" width="1000" height="420" alt="A dark ticket for a jazz night, admits one, with a QR code.">
-    <img class="v v2" src="/assets/img/voucher-coffee.webp" width="1000" height="420" alt="A cream voucher for one free coffee with a burgundy stub and a QR code.">
-    <img class="v v3" src="/assets/img/voucher-gift.webp" width="1000" height="420" alt="A gift card for 25 euros.">
-  </div>
-</section>
-
-<section class="wrap block" id="how">
-  <h2>One campaign, start to finish</h2>
-  <ol class="steps">
-    <li>
-      <div class="step-text">
-        <h3>Set it up</h3>
-        <p>Every campaign keeps its own codes and its own numbers: opening week, jazz night, gift cards. Pick one of 21 voucher designs, write the terms and choose how long it is valid.</p>
-        <p>Already have promo codes? Paste the list or bring in a CSV file.</p>
-      </div>
-      <div class="step-art designs">
-        <img src="/assets/img/voucher-workshop.webp" width="1000" height="420" loading="lazy" alt="A black and orange voucher for a free tyre check.">
-        <img src="/assets/img/voucher-salon.webp" width="1000" height="420" loading="lazy" alt="A pink voucher for half off a first haircut.">
-        <img src="/assets/img/voucher-kids.webp" width="1000" height="420" loading="lazy" alt="A light blue two-for-one voucher for a birthday party.">
-      </div>
-    </li>
-    <li>
-      <div class="step-text">
-        <h3>Hand it out</h3>
-        <p>Send a voucher by WhatsApp or email, save it as a PDF, or print it. A partner who hands them out for you can take a whole batch at once.</p>
-        <p>The app remembers who got what, and warns you before the same person gets a second one.</p>
-      </div>
-      <div class="step-art"><img class="screen" src="/assets/img/app-customers.webp" width="780" height="1040" loading="lazy" alt="The customer list in the app, with the number of codes each person received."></div>
-    </li>
-    <li>
-      <div class="step-text">
-        <h3>Check it at the counter</h3>
-        <p>Scan the QR code. The app says whether the voucher is genuine, still valid and not used yet, and marks it redeemed. Scan it a second time and it is refused.</p>
-      </div>
-      <div class="step-art"><img class="screen" src="/assets/img/app-redeem.webp" width="780" height="680" loading="lazy" alt="The app after a scan: Valid voucher, one free coffee, with the button Confirm redemption."></div>
-    </li>
-  </ol>
-</section>
-
-<section class="report" id="reports">
+<section class="band maroon hero">
   <div class="wrap">
-    <h2>Then see what worked</h2>
-    <p class="lead">Pick a campaign. The café and its numbers are made up; the figures are the ones the app's reports show you.</p>
-    {{report}}
-    <ul class="also">
-      <li><b>By campaign</b> Redemption rates next to each other, best one first.</li>
-      <li><b>By day and hour</b> When people come in with a voucher.</li>
-      <li><b>By value</b> What you have issued and what is still outstanding.</li>
-      <li><b>In a spreadsheet</b> Export the list to Excel or CSV.</li>
+    <div class="hero-text">
+      <h1>Every campaign in your pocket</h1>
+      <p class="lead">Vouchers, tickets, gift cards and promo codes, all run from your phone. Make them, hand them out, check them at the counter and see what each campaign brought you.</p>
+      {{stores}}
+      <p class="small">Free for one phone. No sign-up, no subscription.</p>
+    </div>
+    <div class="hero-art">
+      <span class="t t1"><img src="/assets/img/voucher-concert.webp" width="1000" height="420" alt="A black and green ticket for an open-air concert, admits one, with a QR code."></span>
+      <span class="t t2"><img class="stub" src="/assets/img/voucher-wine.webp" width="1000" height="420" alt="A purple voucher for a tasting of six wines."></span>
+      <span class="t t3"><img src="/assets/img/voucher-spa.webp" width="1000" height="420" alt="A black and gold gift voucher for three hours at a spa."></span>
+      <div class="phone"><img src="/assets/img/app-home.webp" width="640" height="1391" alt="The app on a phone: the campaign Coffee for two with 36 vouchers left, 64 given and 47 redeemed."></div>
+      <span class="t t4"><img class="stub" src="/assets/img/voucher-coffee.webp" width="1000" height="420" alt="A cream and burgundy voucher for two cups of coffee, made out to a guest."></span>
+    </div>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap split">
+    <div>
+      <h2>You hand out 120 tickets. How many come back?</h2>
+      <p class="lead">Most vouchers vanish the moment they leave your hand. You remember making them, and there the story ends.</p>
+      <p class="lead">With codes. every ticket has its own number, so you know where it went, whether it came back and what it was worth.</p>
+    </div>
+    <figure class="story">
+      {{tickets}}
+      <figcaption>
+        <span class="k in"><b>{{concert.redeemed}}</b> came back</span>
+        <span class="k out"><b>{{concert.out}}</b> are still out</span>
+        <span class="k left"><b>{{concert.available}}</b> wait to be handed out</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band ink walled" id="how">
+  <div class="wall" aria-hidden="true"><div class="slope">
+    <div class="col">{{wall.a}}</div>
+    <div class="col">{{wall.b}}</div>
+  </div></div>
+  <div class="wrap">
+    <div class="col-text">
+      <h2>Vouchers worth keeping</h2>
+      <p class="lead">A voucher is your advert in somebody's wallet. Choose one of 21 designs and make it yours.</p>
+      <ul class="points">
+        <li><b>Your words.</b> Title, value, terms and how long it is valid.</li>
+        <li><b>Your look.</b> Your colour, and your own picture behind it.</li>
+        <li><b>Its own QR code</b> on every single one, so no two are the same.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band blue flush">
+  <div class="wrap split art-first">
+    <div class="give stage">
+      <svg class="way" viewBox="0 0 620 640" aria-hidden="true"><path d="M150 180C160 90 200 70 262 96"/><path d="M250 420C320 330 420 350 470 392"/></svg>
+      <div class="phone"><img src="/assets/img/app-batch.webp" width="640" height="1391" loading="lazy" alt="The app prepares a batch: 25 vouchers of the campaign Coffee for two for the partner Hotel Linden."></div>
+      <div class="chat"><p>Hi Julia,<br><b>your voucher is ready.</b></p><img src="/assets/img/voucher-coffee.webp" width="1000" height="420" loading="lazy" alt="The coffee voucher, sent as a picture."></div>
+      <p class="chip c1"><b>Julia</b>, 1 voucher</p>
+      <div class="sheets" aria-hidden="true"><i></i><i></i><div><img src="/assets/img/voucher-coffee-batch.webp" width="1000" height="420" loading="lazy" alt=""><img src="/assets/img/voucher-coffee-batch.webp" width="1000" height="420" loading="lazy" alt=""><img src="/assets/img/voucher-coffee-batch.webp" width="1000" height="420" loading="lazy" alt=""></div></div>
+      <p class="chip c2"><b>Hotel Linden</b>, 25 vouchers</p>
+    </div>
+    <div class="flush-text">
+      <h2>One guest or a whole batch</h2>
+      <p class="lead">Send Julia a coffee voucher in a message. Give the hotel next door a stack of 25 for its guests.</p>
+      <ul class="points">
+        <li><b>Through the apps you already use,</b> as a picture or a PDF. Or on paper.</li>
+        <li><b>Your guests need no app.</b> They show the voucher, and that is all.</li>
+        <li><b>Nobody gets it twice by accident.</b> The app remembers who received what and warns you.</li>
+      </ul>
+      <p class="small">Batches for partners are part of a <a href="#prices">Group licence</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band green flush">
+  <div class="wrap split">
+    <div class="flush-text">
+      <h2>Scan it. It&nbsp;counts once.</h2>
+      <p class="lead">Point your phone at the QR code. You see at once whether the voucher is genuine, still valid and not used yet.</p>
+      <ul class="points">
+        <li><b>A second try is refused,</b> also when somebody else in your team scanned the first one.</li>
+        <li><b>No list behind the till.</b> Nothing to look up, nothing to cross out.</li>
+        <li><b>Tapped too early?</b> A redemption can be undone.</li>
+      </ul>
+    </div>
+    <div class="scan stage">
+      <div class="aim"><img src="/assets/img/voucher-coffee-tall.webp" width="720" height="1080" loading="lazy" alt="A tall coffee voucher with a large QR code.">
+        <svg viewBox="-56 -56 112 112" aria-hidden="true"><path d="M50 30V42A8 8 0 0 1 42 50H30M50-30V-42A8 8 0 0 0 42-50H30M-50 30V42A8 8 0 0 0-42 50H-30M-50-30V-42A8 8 0 0 1-42-50H-30"/></svg></div>
+      <div class="phone"><img src="/assets/img/app-valid.webp" width="640" height="1391" loading="lazy" alt="The app after the scan: Valid voucher, Coffee for two, with the button Confirm redemption."></div>
+      <p class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.8"/></svg>Redeemed</p>
+    </div>
+  </div>
+</section>
+
+<section class="band paper flush" id="reports">
+  <div class="wrap">
+    <h2>See which campaign works</h2>
+    <p class="lead">The concert filled the square. The spa voucher is still in a drawer. Side by side, you see what to repeat and what to change.</p>
+  </div>
+  <div class="race">
+    {{rates}}
+    <div class="wrap stage"><div class="phone"><img src="/assets/img/app-reports.webp" width="640" height="1391" loading="lazy" alt="The app's report: 66 percent of 310 vouchers were redeemed, 9.8 days after they were given on average."></div></div>
+  </div>
+</section>
+
+<section class="band gold">
+  <div class="wrap split">
+    <div>
+      <h2>Know when customers come</h2>
+      <p class="lead">{{weekend}} of {{redeemed}} vouchers came back on a Friday or a Saturday. Now you know when to put a second person at the counter, and which quiet day could use the next offer.</p>
+      <dl class="sums">
+        <div><dt>the busiest hours</dt><dd>6–9 pm</dd></div>
+        <div><dt>from hand-out to visit</dt><dd>{{days}} days</dd></div>
+        <div><dt>handed out, still open</dt><dd>{{open}} EUR</dd></div>
+      </dl>
+    </div>
+    <figure class="days">
+      {{week}}
+      <figcaption>Each ticket stands for five redeemed vouchers.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band sand flush">
+  <div class="wrap split art-first">
+    <div class="files stage">
+      {{folders}}
+      <div class="phone"><img src="/assets/img/app-campaigns.webp" width="640" height="1391" loading="lazy" alt="The list of campaigns in the app, each with its own numbers."></div>
+    </div>
+    <div class="flush-text">
+      <h2>Your campaigns, neatly filed</h2>
+      <p class="lead">Run one campaign or ten. Each has its own folder and its own codes, so the concert never gets mixed up with the coffee.</p>
+      <ul class="points">
+        <li><b>Left, out, back.</b> The state of every campaign at a glance.</li>
+        <li><b>A nudge in time.</b> See what runs out within the next seven days.</li>
+        <li><b>Bring your own codes.</b> Paste a list or a CSV file, or let the app make the voucher numbers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band maroon flush">
+  <div class="wrap split">
+    <div class="flush-text">
+      <h2>Share the work, keep the overview</h2>
+      <p class="lead">Nina plans the campaigns. Su hands out the coffees, Marek pours the wine, Elena runs the spa. Everybody has a share, and Nina sees what became of it without asking.</p>
+      <ul class="points">
+        <li><b>Joining takes one scan.</b> No accounts, no passwords.</li>
+        <li><b>Up to nine colleagues,</b> and only the Owner pays.</li>
+        <li><b>Encrypted between your phones.</b> Not even we can read it.</li>
+      </ul>
+      <p class="small">A team needs a <a href="#prices">Group licence</a>, paid once.</p>
+    </div>
+    <div class="crew stage">
+      <svg class="way" viewBox="0 0 620 640" aria-hidden="true"><path d="M270 250C330 250 320 120 372 112"/><path d="M270 320C320 320 330 272 372 272"/><path d="M270 390C330 390 320 432 372 432"/></svg>
+      <div class="phone"><img src="/assets/img/app-team.webp" width="640" height="1391" loading="lazy" alt="The Owner's report: what each member of the team has left and has given."></div>
+      <p class="person nina"><i>N</i><span><b>Nina</b> Owner, sees everything</span></p>
+      <p class="person su"><i>S</i><span><b>Su</b> 24 for the café</span></p>
+      <p class="person marek"><i>M</i><span><b>Marek</b> 20 for the cellar</span></p>
+      <p class="person elena"><i>E</i><span><b>Elena</b> 10 for the spa</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap">
+    <h2>What will you hand out?</h2>
+    <p class="lead">Six ideas from an invented street. Yours will do better, because you know your guests.</p>
+    <ul class="cards">
+      <li><a href="/ideas#cafe"><span class="lift"><img class="stub" src="/assets/img/voucher-coffee.webp" width="1000" height="420" loading="lazy" alt=""></span><b>Fill the quiet afternoon</b></a><span>A café gives its morning guests a coffee for two.</span></li>
+      <li><a href="/ideas#events"><span class="lift"><img src="/assets/img/voucher-concert.webp" width="1000" height="420" loading="lazy" alt=""></span><b>Tickets without a ticket office</b></a><span>A concert sends its tickets out and scans them at the gate.</span></li>
+      <li><a href="/ideas#restaurant"><span class="lift"><img src="/assets/img/voucher-dinner.webp" width="1000" height="420" loading="lazy" alt=""></span><b>Sell an evening as a gift</b></a><span>A restaurant turns a dinner for two into a present.</span></li>
+      <li><a href="/ideas#hotel"><span class="lift"><img src="/assets/img/voucher-spa.webp" width="1000" height="420" loading="lazy" alt=""></span><b>Fill the spa on a rainy Tuesday</b></a><span>A hotel puts a stack at the front desk.</span></li>
+      <li><a href="/ideas#workshop"><span class="lift"><img class="stub" src="/assets/img/voucher-garage.webp" width="1000" height="420" loading="lazy" alt=""></span><b>Bring them back before winter</b></a><span>A garage gives every customer a reason to return.</span></li>
+      <li><a href="/ideas#leisure"><span class="lift"><img src="/assets/img/voucher-climbing.webp" width="1000" height="420" loading="lazy" alt=""></span><b>First prize at the school fair</b></a><span>A climbing hall lets the school hand out its best advert.</span></li>
     </ul>
+    <p><a class="btn" href="/ideas">See all campaign ideas</a></p>
   </div>
 </section>
 
-<section class="wrap block pair">
-  <div>
-    <h2>Every code has a place</h2>
-    <dl class="facts">
-      <dt>Stock</dt><dd>How many are left, given and redeemed, for each campaign.</dd>
-      <dt>Expiry</dt><dd>What runs out within the next seven days.</dd>
-      <dt>Customers</dt><dd>What each person received. Partners who take batches are kept apart.</dd>
-      <dt>History</dt><dd>Every code given, taken back or redeemed, with the date.</dd>
-    </dl>
-  </div>
-  <div>
-    <h2>Bring the team</h2>
-    <p>One phone is the Owner and loads the campaigns. The others join by scanning a QR code, get their share of codes and hand them out. What they give and redeem appears on the Owner's phone by itself.</p>
-    <p>A voucher can be redeemed on any phone the Owner allows, and only once, wherever it is scanned.</p>
-    <h2>Kept private</h2>
-    <p>No sign-up, no ads, no tracking. Your customers and codes live on your phones. What team phones send each other, and the team's cloud backup, is encrypted before it leaves the phone, so we cannot read it. <a href="/privacy">Read the privacy policy</a></p>
+<section class="band plum quiet">
+  <div class="wrap split">
+    <h2>No sign-up.<br>No ads.<br>No tracking.</h2>
+    <p class="lead">Your guest list is nobody else's business. Customers and codes live on your phones, and what a team sends each other is encrypted before it leaves the phone. <a href="/privacy">Read the privacy policy</a></p>
   </div>
 </section>
 
-<section class="wrap block" id="prices">
-  <h2>Pay once, or not at all</h2>
-  <div class="prices">
-    <div class="price">
-      <h3>Free</h3>
-      <p class="sum">$0</p>
-      <p>One phone, up to 200 codes and vouchers. Design, hand out, redeem and see the reports.</p>
+<section class="band paper" id="prices">
+  <div class="wrap">
+    <h2>Pay once, or not at all</h2>
+    <div class="prices">
+      <div class="price">
+        <h3>Free</h3>
+        <p class="sum">$0</p>
+        <p>One phone, up to 200 codes and vouchers. Design, hand out, redeem and see the reports.</p>
+      </div>
+      <div class="price">
+        <h3>Group of 3</h3>
+        <p class="sum">$9.99</p>
+        <p>The Owner and two more phones. No limit of 200, batches for partners, and voucher PDFs with many pages.</p>
+      </div>
+      <div class="price">
+        <h3>Group of 10</h3>
+        <p class="sum">$24.99</p>
+        <p>Everything in Group of 3, for the Owner and nine more phones. Moving up from Group of 3 costs $15.99.</p>
+      </div>
     </div>
-    <div class="price">
-      <h3>Group of 3</h3>
-      <p class="sum">$9.99</p>
-      <p>The Owner and two more phones. No limit of 200, batches for partners, and voucher PDFs with many pages.</p>
-    </div>
-    <div class="price">
-      <h3>Group of 10</h3>
-      <p class="sum">$24.99</p>
-      <p>Everything in Group of 3, for the Owner and nine more phones. Moving up from Group of 3 costs $15.99.</p>
+    <p class="small">One-time purchases, no subscription. Only the Owner pays; the other phones join free. Prices in US dollars, the store shows yours.</p>
+  </div>
+  <div class="wrap split asked">
+    <h2>Before you start</h2>
+    <div>
+      <details><summary>Do my guests need the app?</summary><p>No. They get a picture, a PDF or a piece of paper. Only the phones that hand out and scan need codes.</p></details>
+      <details><summary>Can somebody copy a voucher?</summary><p>They can copy the picture, but it counts only once. The first scan redeems it, and every copy after that is refused.</p></details>
+      <details><summary>I already have promo codes. Can I use them?</summary><p>Yes. Paste the list or bring in a CSV file. The app then keeps track of who received which code and how many are left.</p></details>
+      <details><summary>Do I need a printer or a scanner?</summary><p>No. The phone's camera is the scanner, and vouchers can go out as messages. If you like paper, print the PDF. On Android the app also prints on a small Bluetooth receipt printer.</p></details>
+      <details><summary>What happens when I get a new phone?</summary><p>Save a backup file on the old phone and open it on the new one. In a team, your Recovery Code brings everything back.</p></details>
+      <details><summary>Which languages does it speak?</summary><p>English, Czech, Chinese and Thai. It runs on Android 8 and iOS 15 or newer.</p></details>
+      <p class="more"><a href="/support">More answers and support</a></p>
     </div>
   </div>
-  <p class="small">One-time purchases, no subscription. Only the Owner pays; the other phones join free. Prices in US dollars, the store shows yours.</p>
 </section>
 
-<section class="wrap block ask">
-  <h2>Something missing? Tell us.</h2>
-  <p class="lead">An idea, a bug, a design you would like to see. We read every message.</p>
-  <p><a class="btn" href="/support?topic=feedback#contact">Send feedback</a></p>
+<section class="band maroon last">
+  <div class="wrap split">
+    <div>
+    <h2>Start with one voucher</h2>
+    <p class="lead">Free covers one phone and 200 codes and vouchers. That is a whole first campaign.</p>
+    {{stores}}
+    <p class="small">Something missing? <a href="/support?topic=feedback#contact">Tell us</a>, we read every message. The shops, guests and numbers on this page are invented; the vouchers and screens come from the app.</p>
+    </div>
+    <span class="lift one"><img src="/assets/img/voucher-cake.webp" width="1000" height="420" loading="lazy" alt="A pink voucher for a birthday cake with twelve slices."></span>
+  </div>
 </section>

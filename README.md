@@ -7,11 +7,7 @@ It is a Cloudflare Worker called `codes-site`: static pages from `public/`, plus
 which emails the feedback form to `support@evdiag.net` through Resend. No cookies, no analytics, nothing loaded from
 other sites.
 
-> **During the move (since December 2026):** the old pages in the repo root (`index.html`, `support.html`,
-> `privacy.html`, `terms.html`, `404.html`, `style.css`, `contact.js`, the `*.json` texts, `CNAME`, `.well-known/`)
-> are still what GitHub Pages serves at codes.evdiag.net. They go away after the address has been switched to
-> Cloudflare; see [Switching the address](#switching-the-address). Change the site in `src/` and `public/assets/`, not
-> there.
+It replaced the old GitHub Pages site on 2026-12-27.
 
 ## Where things are
 
@@ -71,25 +67,21 @@ this repository. Then open https://codes-site.evdiag.workers.dev/support, send a
 **Builds**, connect this repository with production branch `main`, no build command and the deploy command
 `npx wrangler deploy`.
 
-## Switching the address
+## The address
 
-Only after the form has been tested on the workers.dev address. The app links to `/privacy`, `/terms`, `/support` and
-`/support#delete-sync-data`; all four exist on the new site, so nothing in the app changes.
+`codes.evdiag.net` belongs to the Worker (`routes` in `wrangler.toml`). Cloudflare keeps its DNS record and certificate, so
+there is nothing to look after in **DNS**. The app links to `/privacy` and `/terms`, and the stores to `/support` and
+`/support#delete-sync-data`: keep all four.
 
-1. Cloudflare, `evdiag.net`, **DNS**, **Records**: delete the record `CNAME` `codes` → `evdiag.github.io` (DNS only, TTL
-   Auto). Wrangler refuses to replace it (error 100117).
-2. Right after that, `npx wrangler deploy`. The address is in `wrangler.toml` (`routes`); Cloudflare makes the new record
-   and the certificate itself. Do not open the address between the two steps: a "not found" can be remembered for up to
-   half an hour.
-3. Check https://codes.evdiag.net and send one message with the form.
-4. Clean up with a pull request: delete the old root files listed at the top.
+The rest of `evdiag.net` has Cloudflare Web Analytics on, which adds a script to every page it serves. This site promises no
+analytics, so `public/_headers` sends `no-transform` for its pages, and the content security policy would refuse the script
+anyway. A new page needs its own line there.
 
-**To go back:** remove the custom domain from the Worker (dashboard, `codes-site`, **Settings**, **Domains & Routes**) and
-`routes` from `wrangler.toml`, then add the CNAME `codes` → `evdiag.github.io` again (DNS only, grey cloud). GitHub Pages
-still knows the address as long as the `CNAME` file is in this repository.
+**To bring the old site back:** remove the domain from the Worker (dashboard, `codes-site`, **Domains**), revert the commit
+that deleted the old root files, and add the DNS record `CNAME` `codes` → `evdiag.github.io` (DNS only, TTL Auto).
 
-The old `.well-known` files for opening links in the app only ever held placeholders, so the new site leaves them out.
-They come back when the app uses such links.
+The old `.well-known` files for opening links in the app only ever held placeholders, so they are gone. They come back when
+the app uses such links.
 
 ## Contact
 

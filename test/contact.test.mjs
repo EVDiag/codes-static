@@ -102,3 +102,11 @@ test('the form offers exactly the topics the endpoint knows', () => {
   const offered = [...page.matchAll(/name="topic" value="([a-z]+)"/g)].map(m => m[1]);
   assert.deepEqual(offered, Object.keys(TOPICS));
 });
+
+test('codes.evdiag.net without https is sent to https; everything else gets the page', async () => {
+  const env = { ASSETS: { fetch: async r => new Response('page for ' + new URL(r.url).pathname) } };
+  const go = async url => { const r = await worker.fetch(new Request(url), env); return [r.status, r.headers.get('location') ?? await r.text()]; };
+  assert.deepEqual(await go('http://codes.evdiag.net/support?topic=idea'), [301, 'https://codes.evdiag.net/support?topic=idea']);
+  assert.deepEqual(await go('https://codes.evdiag.net/privacy'), [200, 'page for /privacy']);
+  assert.deepEqual(await go('http://localhost:8787/terms'), [200, 'page for /terms']);
+});

@@ -100,7 +100,12 @@ export async function handleContact(request, env) {
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname === '/api/contact') return handleContact(request, env);
+    const url = new URL(request.url);
+    if (url.protocol === 'http:' && url.hostname !== 'localhost') {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 301);
+    }
+    if (url.pathname === '/api/contact') return handleContact(request, env);
     return env.ASSETS.fetch(request);
   },
 };

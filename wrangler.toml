@@ -8,11 +8,16 @@ routes = [{ pattern = "codes.evdiag.net", custom_domain = true }]
 workers_dev = true
 preview_urls = true
 
+# `wrangler dev` would otherwise pretend to be codes.evdiag.net and be sent to https.
+[dev]
+host = "localhost"
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/api/*"]
+# Every request passes worker/index.js first: it sends http to https and answers /api/contact.
+run_worker_first = true
 
 [vars]
 CONTACT_TO = "support@evdiag.net"

@@ -54,8 +54,9 @@ the same numbers, so the stores and the site tell one story. When the app or tho
 
 `python3 tools/make-icons.py <codes repo>` makes the site's icons from the app icon.
 
-**What the texts may say:** only what the released app does. Shops, guests and numbers are invented and the pages say so;
-no invented reviews or results.
+**What the texts may say:** what the app does at launch (Roman, 2026-12-31: "no need to redo it gradually as the app is
+developing"), so only features that are written and tested, not ideas. Once the app is public, only what the released app
+does. Shops, guests and numbers are invented and the pages say so; no invented reviews or results.
 
 ## Publishing
 
